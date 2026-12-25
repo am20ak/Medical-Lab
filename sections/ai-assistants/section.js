@@ -183,8 +183,9 @@ async function callAiRouter(payload) {
     const fn = httpsCallable(functions, "askLabAssistant");
     const res = await fn(payload);
     if (res?.data?.reply) return String(res.data.reply);
-  } catch {
-    // Fallback when Cloud Function is not deployed yet
+  } catch (err) {
+    console.error("askLabAssistant error:", err);
+    showToast(err?.message || "تعذر الاتصال بمساعد الذكاء الاصطناعي", "error");
   }
 
   return `تم استلام سؤالك ضمن سياق (${payload.contextSection}) عبر المساعد (${payload.assistantName}). اربط Cloud Function باسم askLabAssistant لتفعيل الرد المباشر من النموذج.`;
@@ -331,7 +332,8 @@ export async function initSection() {
       contextSection,
       assistantId: activeAssistant.id,
       assistantName: activeAssistant.nameEn || activeAssistant.nameAr,
-      systemPrompt: activeAssistant.systemPrompt || ""
+      systemPrompt: activeAssistant.systemPrompt || "",
+      model: activeAssistant.model || "gemini-2.5-flash"
     });
 
     baseMessages.push({
