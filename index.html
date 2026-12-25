@@ -359,6 +359,17 @@
 
     let lastAuthenticatedUid = null;
 
+    
+    window.addEventListener("hashchange", () => {
+      if (!lastAuthenticatedUid) return;
+      const sec = (location.hash || "").replace(/^#/, "").trim();
+      if (sec) {
+        localStorage.setItem("medlab_last_section", sec);
+        sectionTitle.textContent = t(`sections.${sec}`) || t("sections.dashboard");
+        navigateTo(sec);
+      }
+    });
+
     watchAuthState(async (state) => {
       if (!state.user) {
         lastAuthenticatedUid = null;
@@ -391,10 +402,14 @@
 
       if (lastAuthenticatedUid !== state.user.uid) {
         lastAuthenticatedUid = state.user.uid;
-        sectionTitle.textContent = t("sections.dashboard");
-        const urlSection = new URLSearchParams(location.search).get("section") || "dashboard";
+        const hashSection = (location.hash || "").replace(/^#/, "").trim();
+        const urlSection =
+          hashSection ||
+          new URLSearchParams(location.search).get("section") ||
+          localStorage.getItem("medlab_last_section") ||
+          "dashboard";
         sectionTitle.textContent = t(`sections.${urlSection}`) || t("sections.dashboard");
-        setActiveNav(urlSection);
+        if (typeof setActiveNav === "function") setActiveNav(urlSection);
         navigateTo(urlSection);
       }
     });
