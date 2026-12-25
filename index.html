@@ -84,9 +84,10 @@
   </section>
 
   <div id="app-shell" class="min-h-screen hidden">
-    <div class="flex min-h-screen">
+    <div class="flex min-h-screen relative">
+      <div id="sidebar-backdrop" class="mobile-drawer-backdrop hidden lg:hidden"></div>
 
-      <aside id="sidebar" class="glass-card rounded-none border-y-0 border-s-0 w-72 shrink-0 p-4 flex flex-col gap-4 transition-all duration-200">
+      <aside id="sidebar" class="mobile-closed lg:translate-x-0 glass-card rounded-none border-y-0 border-s-0 w-72 shrink-0 p-4 flex flex-col gap-4 transition-all duration-200">
         <div class="flex items-center justify-between px-2 py-1.5">
           <span class="sidebar-label font-bold text-sm truncate" data-i18n="appName">موسوعة المختبرات الطبية</span>
           <button id="toggle-sidebar-btn" type="button" class="p-1.5 rounded-lg border border-current/20 text-xs">
@@ -168,12 +169,13 @@
       <div class="flex-1 flex flex-col min-w-0">
 
         <header class="glass-card rounded-none border-x-0 border-t-0 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
-          <div class="flex items-center gap-3">
-            <h2 id="current-section-title" class="font-bold text-base">لوحة التحكم</h2>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-2 rounded-xl border border-current/20 text-sm shrink-0" aria-label="Menu">☰</button>
+            <h2 id="current-section-title" class="font-bold text-sm sm:text-base truncate">لوحة التحكم</h2>
             <span id="role-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30">مستخدم</span>
           </div>
 
-          <div class="flex-1 max-w-md relative">
+          <div class="w-full sm:flex-1 sm:max-w-md order-3 sm:order-none relative">
             <input
               id="global-search-input"
               type="search"
@@ -253,6 +255,20 @@
     document.getElementById("auth-mode-btn").addEventListener("click", () => toggleDarkMode());
     document.getElementById("header-mode-btn").addEventListener("click", () => toggleDarkMode());
 
+    
+    const sidebarEl = document.getElementById("sidebar");
+    const backdropEl = document.getElementById("sidebar-backdrop");
+    const openMobileDrawer = () => {
+      sidebarEl?.classList.remove("mobile-closed");
+      backdropEl?.classList.remove("hidden");
+    };
+    const closeMobileDrawer = () => {
+      sidebarEl?.classList.add("mobile-closed");
+      backdropEl?.classList.add("hidden");
+    };
+    document.getElementById("mobile-menu-btn")?.addEventListener("click", openMobileDrawer);
+    backdropEl?.addEventListener("click", closeMobileDrawer);
+
     document.getElementById("toggle-sidebar-btn").addEventListener("click", () => {
       appShell.classList.toggle("sidebar-collapsed");
     });
@@ -262,6 +278,7 @@
         const route = btn.getAttribute("data-route");
         sectionTitle.textContent = t(`sections.${route}`);
         setActiveNav(route);
+        if (window.innerWidth < 1024) closeMobileDrawer();
         navigateTo(route);
       });
     });
