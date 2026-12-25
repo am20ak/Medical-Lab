@@ -1,0 +1,95 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("notes")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">ملاحظاتي <span class="sci-term text-sm font-normal opacity-70">My Notes</span></h1>
+      <p class="text-sm opacity-75 mt-1">ملاحظات شخصية محفوظة بحسابك ومرتبطة بأقسام الموسوعة.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <input
+        id="notes-search"
+        type="search"
+        placeholder="ابحث في ملاحظاتك..."
+        class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none focus:border-sky-400"
+      />
+
+      <select id="notes-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">كل الأقسام (All)</option>
+        <option value="general">عام (General)</option>
+        <option value="specimens">سحب العينات</option>
+        <option value="tubes">التيوبات</option>
+        <option value="manual_tools">الأدوات اليدوية</option>
+        <option value="equipment">الأجهزة</option>
+        <option value="tests">التحاليل</option>
+        <option value="safety">السلامة والتعقيم</option>
+      </select>
+
+      <button id="notes-add-btn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+        + ملاحظة جديدة
+      </button>
+    </div>
+  </div>
+
+  <!-- Notes Grid -->
+  <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div class="glass-card p-5 text-xs opacity-70">جاري تحميل الملاحظات...</div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div id="note-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="note-form-title" class="text-lg font-bold">ملاحظة جديدة</h2>
+        <button id="close-note-form" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <form id="note-form" class="space-y-3 text-sm">
+        <input type="hidden" id="note-id" />
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">العنوان</label>
+          <input id="note-title" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">القسم المرتبط</label>
+            <select id="note-section" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+              <option value="general">general</option>
+              <option value="specimens">specimens</option>
+              <option value="tubes">tubes</option>
+              <option value="manual_tools">manual_tools</option>
+              <option value="equipment">equipment</option>
+              <option value="tests">tests</option>
+              <option value="safety">safety</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+              <input id="note-pinned" type="checkbox" class="rounded accent-sky-500" />
+              <span>تثبيت الملاحظة في الأعلى</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">المحتوى</label>
+          <textarea id="note-content" rows="5" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-note-form" class="px-4 py-2 rounded-xl border border-current/20 text-xs">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

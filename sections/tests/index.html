@@ -1,0 +1,131 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("tests")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">التحاليل المختبرية <span class="sci-term text-sm font-normal opacity-70">Laboratory Tests</span></h1>
+      <p class="text-sm opacity-75 mt-1">الفحوصات، العينة والتيوب، المعدلات المرجعية، خطوات العمل، والأخطاء الشائعة.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="tests-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">كل الأقسام (All)</option>
+        <option value="hematology">Hematology</option>
+        <option value="chemistry">Clinical Chemistry</option>
+        <option value="serology">Serology & Immunology</option>
+        <option value="microbiology">Microbiology</option>
+        <option value="hormones">Hormones & Endocrine</option>
+        <option value="urinalysis">Urinalysis & Stool</option>
+      </select>
+
+      <button id="tests-add-btn" type="button" data-admin-only class="hidden px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+        + إضافة تحليل
+      </button>
+    </div>
+  </div>
+
+  <!-- Items Grid -->
+  <div id="tests-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div class="glass-card p-5 text-xs opacity-70">جاري تحميل التحاليل المختبرية...</div>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="test-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="test-detail-title-ar" class="text-xl font-bold"></h2>
+          <p id="test-detail-title-en" class="sci-term text-sm opacity-75"></p>
+          <p id="test-detail-sci" class="sci-term text-xs opacity-60 mt-0.5"></p>
+        </div>
+        <button id="close-test-detail" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <div id="test-detail-body" class="space-y-3 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal (Admin) -->
+  <div id="test-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="test-form-title" class="text-lg font-bold">إضافة تحليل جديد</h2>
+        <button id="close-test-form" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <form id="test-form" class="space-y-3 text-sm">
+        <input type="hidden" id="test-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم العربي</label>
+            <input id="test-name-ar" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم الإنجليزي / الاختصار</label>
+            <input id="test-name-en" type="text" required placeholder="CBC / Complete Blood Count" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">المصطلح العلمي</label>
+            <input id="test-sci" type="text" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">القسم</label>
+            <select id="test-category" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+              <option value="hematology">hematology</option>
+              <option value="chemistry">chemistry</option>
+              <option value="serology">serology</option>
+              <option value="microbiology">microbiology</option>
+              <option value="hormones">hormones</option>
+              <option value="urinalysis">urinalysis</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">العينة والتيوب</label>
+            <input id="test-sample" type="text" placeholder="Whole Blood - EDTA" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">المعدلات المرجعية (Reference Range)</label>
+            <input id="test-ref" type="text" placeholder="WBC: 4.0-11.0 x10^3/uL" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">شروط التحضير (الصيام / التوقيت)</label>
+            <input id="test-prep" type="text" placeholder="8-12h fasting" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">الوصف والغرض السريري</label>
+          <textarea id="test-description" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">خطوات العمل (كل خطوة في سطر)</label>
+          <textarea id="test-steps" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">الأخطاء الشائعة وأسباب رفض العينة</label>
+          <textarea id="test-errors" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-test-form" class="px-4 py-2 rounded-xl border border-current/20 text-xs">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

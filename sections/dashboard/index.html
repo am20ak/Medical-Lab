@@ -1,0 +1,86 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("dashboard")}`);
+  }
+</script>
+<div class="space-y-6">
+  <!-- Header Card -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">لوحة التحكم <span class="sci-term text-sm font-normal opacity-70">Dashboard</span></h1>
+      <p class="text-sm opacity-75 mt-1">نظرة سريعة على إحصائيات الموسوعة، آخر الإضافات، والاختصارات.</p>
+    </div>
+    <button id="dash-refresh-btn" type="button" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs font-semibold hover:bg-white/10">
+      تحديث الإحصائيات ↻
+    </button>
+  </div>
+
+  <!-- Stats Grid -->
+  <div id="dash-stats-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="glass-card p-4">
+      <p class="text-xs opacity-70">سحب العينات</p>
+      <p data-stat="specimens" class="text-2xl font-bold mt-1">0</p>
+    </div>
+    <div class="glass-card p-4">
+      <p class="text-xs opacity-70">التيوبات والحاويات</p>
+      <p data-stat="tubes" class="text-2xl font-bold mt-1">0</p>
+    </div>
+    <div class="glass-card p-4">
+      <p class="text-xs opacity-70">الأدوات اليدوية</p>
+      <p data-stat="manual_tools" class="text-2xl font-bold mt-1">0</p>
+    </div>
+    <div class="glass-card p-4">
+      <p class="text-xs opacity-70">الأجهزة المختبرية</p>
+      <p data-stat="equipment" class="text-2xl font-bold mt-1">0</p>
+    </div>
+    <div class="glass-card p-4">
+      <p class="text-xs opacity-70">التحاليل المختبرية</p>
+      <p data-stat="tests" class="text-2xl font-bold mt-1">0</p>
+    </div>
+    <div class="glass-card p-4">
+      <p class="text-xs opacity-70">السلامة والتعقيم</p>
+      <p data-stat="safety" class="text-2xl font-bold mt-1">0</p>
+    </div>
+  </div>
+
+  <!-- Shortcuts + Recent Activity -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <!-- Quick Shortcuts -->
+    <div class="glass-card p-5 space-y-3">
+      <h2 class="font-bold text-base">اختصارات سريعة</h2>
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <button data-quick-route="tests" class="p-3 rounded-xl bg-white/5 border border-current/15 hover:bg-white/10 text-start">
+          📋 التحاليل
+        </button>
+        <button data-quick-route="equipment" class="p-3 rounded-xl bg-white/5 border border-current/15 hover:bg-white/10 text-start">
+          ⚙️ الأجهزة
+        </button>
+        <button data-quick-route="tubes" class="p-3 rounded-xl bg-white/5 border border-current/15 hover:bg-white/10 text-start">
+          🧫 التيوبات
+        </button>
+        <button data-quick-route="specimens" class="p-3 rounded-xl bg-white/5 border border-current/15 hover:bg-white/10 text-start">
+          🧪 سحب العينات
+        </button>
+        <button data-quick-route="ai-assistants" class="p-3 rounded-xl bg-white/5 border border-current/15 hover:bg-white/10 text-start">
+          🤖 مساعد AI
+        </button>
+        <button data-quick-route="notes" class="p-3 rounded-xl bg-white/5 border border-current/15 hover:bg-white/10 text-start">
+          📝 ملاحظاتي
+        </button>
+      </div>
+    </div>
+
+    <!-- Recent Items & Activity -->
+    <div class="glass-card p-5 lg:col-span-2 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-base">آخر الإضافات والتعديلات</h2>
+        <span id="dash-last-updated" class="text-xs opacity-65"></span>
+      </div>
+      <div id="dash-recent-list" class="space-y-2 text-sm">
+        <p class="opacity-70 text-xs">جاري تحميل البيانات...</p>
+      </div>
+    </div>
+  </div>
+</div>

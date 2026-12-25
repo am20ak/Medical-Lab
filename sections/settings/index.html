@@ -1,0 +1,126 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("settings")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">الإعدادات <span class="sci-term text-sm font-normal opacity-70">Settings</span></h1>
+      <p class="text-sm opacity-75 mt-1">تخصيص اللغة، الثيمات الزجاجية، وحفظ النسخ الاحتياطية للموسوعة.</p>
+    </div>
+
+    <button id="settings-save-btn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+      حفظ التفضيلات
+    </button>
+  </div>
+
+  <!-- Appearance & Language -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="glass-card p-5 space-y-4 text-sm">
+      <h2 class="font-bold text-base">اللغة والوضع</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs mb-1.5 opacity-80">اللغة (Language)</label>
+          <select id="settings-lang" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+            <option value="ar">العربية (RTL)</option>
+            <option value="en">English (LTR)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1.5 opacity-80">الوضع (Mode)</label>
+          <select id="settings-mode" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs mb-1.5 opacity-80">الثيم اللوني</label>
+        <select id="settings-theme" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+          <option value="ocean-blue">Ocean Blue</option>
+          <option value="medical-cyan">Medical Cyan</option>
+          <option value="royal-purple">Royal Purple</option>
+          <option value="emerald-green">Emerald Green</option>
+          <option value="rose-pink">Rose Pink</option>
+          <option value="midnight">Midnight</option>
+        </select>
+        <div id="settings-theme-swatches" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
+          <button type="button" data-theme-choice="ocean-blue" class="theme-swatch flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-white/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span><span class="truncate">Ocean</span>
+          </button>
+          <button type="button" data-theme-choice="medical-cyan" class="theme-swatch flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-white/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-teal-500 shrink-0"></span><span class="truncate">Cyan</span>
+          </button>
+          <button type="button" data-theme-choice="royal-purple" class="theme-swatch flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-white/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-violet-500 shrink-0"></span><span class="truncate">Purple</span>
+          </button>
+          <button type="button" data-theme-choice="emerald-green" class="theme-swatch flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-white/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate">Emerald</span>
+          </button>
+          <button type="button" data-theme-choice="rose-pink" class="theme-swatch flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-white/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0"></span><span class="truncate">Rose</span>
+          </button>
+          <button type="button" data-theme-choice="midnight" class="theme-swatch flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-white/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-slate-900 ring-1 ring-sky-400 shrink-0"></span><span class="truncate">Midnight</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card p-5 space-y-4 text-sm">
+      <h2 class="font-bold text-base">خصائص الزجاج (Glassmorphism)</h2>
+
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span>شفافية اللوح (Opacity)</span>
+          <span id="opacity-val" class="sci-term">0.78</span>
+        </div>
+        <input id="settings-opacity" type="range" min="0.45" max="0.96" step="0.01" class="w-full accent-sky-500" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span>درجة التغبيش (Blur)</span>
+          <span id="blur-val" class="sci-term">14px</span>
+        </div>
+        <input id="settings-blur" type="range" min="4" max="28" step="1" class="w-full accent-sky-500" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span>قوة الظل (Shadow)</span>
+          <span id="shadow-val" class="sci-term">0.16</span>
+        </div>
+        <input id="settings-shadow" type="range" min="0.04" max="0.4" step="0.02" class="w-full accent-sky-500" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Restore (Admin Only) -->
+  <div id="settings-backup-card" data-admin-only class="hidden glass-card p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="font-bold text-base">النسخ الاحتياطي والاستعادة (JSON Backup)</h2>
+        <p class="text-xs opacity-75 mt-0.5">تصدير أو استعادة جميع مجموعات الموسوعة الستة (صلاحية المدير).</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="backup-export-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600/85 hover:bg-emerald-500 text-white text-xs font-semibold">
+          تصدير نسخة JSON
+        </button>
+
+        <label class="px-4 py-2 rounded-xl border border-current/25 hover:bg-white/10 text-xs font-semibold cursor-pointer">
+          <span>استعادة من ملف JSON</span>
+          <input id="backup-import-input" type="file" accept="application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>

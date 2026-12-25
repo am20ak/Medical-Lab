@@ -1,0 +1,114 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("safety")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">السلامة والتعقيم <span class="sci-term text-sm font-normal opacity-70">Safety & Sterilization</span></h1>
+      <p class="text-sm opacity-75 mt-1">معدات الوقاية PPE، التعقيم والأوتوكلاف، النفايات الطبية، الانسكابات، والطوارئ.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="safety-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">كل الفئات (All)</option>
+        <option value="ppe">PPE & Personal Safety</option>
+        <option value="sterilization">Sterilization & Autoclave</option>
+        <option value="waste">Biohazard Waste</option>
+        <option value="spill">Spill Response</option>
+        <option value="fire">Fire & Chemical Safety</option>
+      </select>
+
+      <button id="safety-add-btn" type="button" data-admin-only class="hidden px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+        + إضافة بروتوكول
+      </button>
+    </div>
+  </div>
+
+  <!-- Items Grid -->
+  <div id="safety-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div class="glass-card p-5 text-xs opacity-70">جاري تحميل بروتوكولات السلامة والتعقيم...</div>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="safety-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="safety-detail-title-ar" class="text-xl font-bold"></h2>
+          <p id="safety-detail-title-en" class="sci-term text-sm opacity-75"></p>
+          <p id="safety-detail-level" class="sci-term text-xs opacity-60 mt-0.5"></p>
+        </div>
+        <button id="close-safety-detail" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <div id="safety-detail-body" class="space-y-3 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal (Admin) -->
+  <div id="safety-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="safety-form-title" class="text-lg font-bold">إضافة بروتوكول سلامة</h2>
+        <button id="close-safety-form" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <form id="safety-form" class="space-y-3 text-sm">
+        <input type="hidden" id="safety-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم العربي</label>
+            <input id="safety-name-ar" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم الإنجليزي</label>
+            <input id="safety-name-en" type="text" required class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الفئة</label>
+            <select id="safety-category" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+              <option value="ppe">ppe</option>
+              <option value="sterilization">sterilization</option>
+              <option value="waste">waste</option>
+              <option value="spill">spill</option>
+              <option value="fire">fire</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">مستوى الخطورة (Risk / BSL)</label>
+            <input id="safety-level" type="text" placeholder="BSL-2 / High" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">الوصف والهدف</label>
+          <textarea id="safety-description" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">خطوات التطبيق أو التعقيم (كل خطوة في سطر)</label>
+          <textarea id="safety-steps" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">إجراء الطوارئ عند التعرض أو الخطأ</label>
+          <textarea id="safety-emergency" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-safety-form" class="px-4 py-2 rounded-xl border border-current/20 text-xs">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

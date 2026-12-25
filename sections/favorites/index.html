@@ -1,0 +1,40 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("favorites")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">المفضلة <span class="sci-term text-sm font-normal opacity-70">Favorites</span></h1>
+      <p class="text-sm opacity-75 mt-1">العناصر والتحاليل والأجهزة التي حفظتها للوصول السريع.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <input
+        id="favorites-search"
+        type="search"
+        placeholder="ابحث في المفضلة..."
+        class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none focus:border-sky-400"
+      />
+
+      <select id="favorites-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">كل الأقسام (All)</option>
+        <option value="specimens">سحب العينات</option>
+        <option value="tubes">التيوبات</option>
+        <option value="manual_tools">الأدوات اليدوية</option>
+        <option value="equipment">الأجهزة</option>
+        <option value="tests">التحاليل</option>
+        <option value="safety">السلامة والتعقيم</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Favorites Grid -->
+  <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div class="glass-card p-5 text-xs opacity-70">جاري تحميل المفضلة...</div>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("notifications")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">الإشعارات <span class="sci-term text-sm font-normal opacity-70">Notifications</span></h1>
+      <p class="text-sm opacity-75 mt-1">التنبيهات الإدارية، تحديثات الموسوعة، وحالة القراءة.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="notif-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">الكل (All)</option>
+        <option value="unread">غير المقروءة (Unread)</option>
+        <option value="urgent">عاجلة (Urgent)</option>
+      </select>
+
+      <button id="notif-add-btn" type="button" data-admin-only class="hidden px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+        + إرسال إشعار
+      </button>
+    </div>
+  </div>
+
+  <!-- Notifications List -->
+  <div id="notif-list" class="space-y-3">
+    <div class="glass-card p-5 text-xs opacity-70">جاري تحميل الإشعارات...</div>
+  </div>
+
+  <!-- Create Notification Modal (Admin) -->
+  <div id="notif-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">إرسال إشعار جديد</h2>
+        <button id="close-notif-form" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <form id="notif-form" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs mb-1 opacity-80">العنوان</label>
+          <input id="notif-title" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الأولوية</label>
+            <select id="notif-priority" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+              <option value="normal">normal</option>
+              <option value="urgent">urgent</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">القسم المرتبط (اختياري)</label>
+            <select id="notif-section" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+              <option value="dashboard">dashboard</option>
+              <option value="specimens">specimens</option>
+              <option value="tubes">tubes</option>
+              <option value="manual-tools">manual-tools</option>
+              <option value="equipment">equipment</option>
+              <option value="tests">tests</option>
+              <option value="safety">safety</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">نص الإشعار</label>
+          <textarea id="notif-message" rows="4" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-notif-form" class="px-4 py-2 rounded-xl border border-current/20 text-xs">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">إرسال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

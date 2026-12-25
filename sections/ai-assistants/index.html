@@ -1,0 +1,145 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("ai-assistants")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">مساعدو الذكاء الاصطناعي <span class="sci-term text-sm font-normal opacity-70">AI Assistants</span></h1>
+      <p class="text-sm opacity-75 mt-1">مساعدون سياقيون للمختبرات الطبية مع حفظ المحادثات وربط الأقسام.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="ai-new-chat-btn" type="button" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs font-semibold hover:bg-white/10">
+        + محادثة جديدة
+      </button>
+      <button id="ai-add-assistant-btn" type="button" data-admin-only class="hidden px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+        + إضافة مساعد
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Assistants & Chats Column -->
+    <div class="lg:col-span-4 space-y-4">
+      <div class="glass-card p-4 space-y-2">
+        <h2 class="text-sm font-bold">المساعدون المتاحون</h2>
+        <div id="ai-assistants-list" class="space-y-1.5 text-xs">
+          <p class="opacity-70">جاري تحميل المساعدين...</p>
+        </div>
+      </div>
+
+      <div class="glass-card p-4 space-y-2">
+        <h2 class="text-sm font-bold">محادثاتي المحفوظة</h2>
+        <div id="ai-chats-list" class="space-y-1.5 text-xs max-h-72 overflow-y-auto">
+          <p class="opacity-70">لا توجد محادثات محفوظة بعد.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="lg:col-span-8 glass-card p-4 flex flex-col min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-current/15">
+        <div>
+          <h2 id="ai-active-title" class="font-bold text-base">المساعد المخبري العام</h2>
+          <p id="ai-active-desc" class="text-xs opacity-70">اسأل عن العينات، التيوبات، الأجهزة، التحاليل، أو السلامة.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="ai-context-section" class="px-2.5 py-1.5 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+            <option value="general">سياق عام</option>
+            <option value="specimens">سحب العينات</option>
+            <option value="tubes">التيوبات</option>
+            <option value="manual_tools">الأدوات اليدوية</option>
+            <option value="equipment">الأجهزة</option>
+            <option value="tests">التحاليل</option>
+            <option value="safety">السلامة والتعقيم</option>
+          </select>
+
+          <button id="ai-delete-chat-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-rose-400/40 text-rose-300 text-xs">
+            حذف المحادثة
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-messages-box" class="flex-1 overflow-y-auto py-4 space-y-3 text-sm">
+        <div class="p-3.5 rounded-xl bg-white/5 border border-current/10 text-xs opacity-80">
+          ابدأ بكتابة سؤالك العلمي أو اختر محادثة سابقة من القائمة.
+        </div>
+      </div>
+
+      <form id="ai-chat-form" class="pt-3 border-t border-current/15 flex items-end gap-2">
+        <textarea
+          id="ai-prompt-input"
+          rows="2"
+          required
+          placeholder="اكتب سؤالك هنا..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/20 text-sm outline-none focus:border-sky-400 resize-none"
+        ></textarea>
+        <button
+          id="ai-send-btn"
+          type="submit"
+          class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shrink-0"
+        >
+          إرسال
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Assistant Modal (Admin) -->
+  <div id="ai-assistant-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="ai-assistant-modal-title" class="text-lg font-bold">إضافة مساعد AI</h2>
+        <button id="close-ai-assistant-modal" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <form id="ai-assistant-form" class="space-y-3 text-sm">
+        <input type="hidden" id="ai-assistant-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم العربي</label>
+            <input id="ai-name-ar" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم الإنجليزي</label>
+            <input id="ai-name-en" type="text" required class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">المزود / المحرك (Provider)</label>
+            <input id="ai-provider" type="text" placeholder="gemini / openai / custom" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">النموذج (Model)</label>
+            <input id="ai-model" type="text" placeholder="gemini-2.5-flash" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">الوصف المختصر</label>
+          <input id="ai-description" type="text" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">تعليمات النظام (System Prompt)</label>
+          <textarea id="ai-system-prompt" rows="4" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-ai-assistant-form" class="px-4 py-2 rounded-xl border border-current/20 text-xs">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

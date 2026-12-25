@@ -1,0 +1,118 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("manual-tools")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">الأدوات اليدوية <span class="sci-term text-sm font-normal opacity-70">Manual Tools</span></h1>
+      <p class="text-sm opacity-75 mt-1">الماصات، الشرائح، غرف العد، الأدوات اليدوية، وطرق المعايرة والتنظيف.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="manual-tools-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">كل الأنواع (All)</option>
+        <option value="pipettes">Micropipettes & Pipettes</option>
+        <option value="slides">Slides & Coverslips</option>
+        <option value="counting">Counting Chambers</option>
+        <option value="centrifuge_manual">Manual Centrifuges</option>
+        <option value="general">General Tools</option>
+      </select>
+
+      <button id="manual-tools-add-btn" type="button" data-admin-only class="hidden px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+        + إضافة أداة
+      </button>
+    </div>
+  </div>
+
+  <!-- Items Grid -->
+  <div id="manual-tools-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div class="glass-card p-5 text-xs opacity-70">جاري تحميل الأدوات اليدوية...</div>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="tool-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="tool-detail-title-ar" class="text-xl font-bold"></h2>
+          <p id="tool-detail-title-en" class="sci-term text-sm opacity-75"></p>
+          <p id="tool-detail-sci" class="sci-term text-xs opacity-60 mt-0.5"></p>
+        </div>
+        <button id="close-tool-detail" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <div id="tool-detail-body" class="space-y-3 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal (Admin) -->
+  <div id="tool-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65">
+    <div class="glass-modal w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="tool-form-title" class="text-lg font-bold">إضافة أداة يدوية</h2>
+        <button id="close-tool-form" type="button" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs">✕</button>
+      </div>
+
+      <form id="tool-form" class="space-y-3 text-sm">
+        <input type="hidden" id="tool-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم العربي</label>
+            <input id="tool-name-ar" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">الاسم الإنجليزي</label>
+            <input id="tool-name-en" type="text" required class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs mb-1 opacity-80">المصطلح العلمي</label>
+            <input id="tool-sci" type="text" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">النوع</label>
+            <select id="tool-category" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none">
+              <option value="pipettes">pipettes</option>
+              <option value="slides">slides</option>
+              <option value="counting">counting</option>
+              <option value="centrifuge_manual">centrifuge_manual</option>
+              <option value="general">general</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs mb-1 opacity-80">السعة أو المدى</label>
+            <input id="tool-range" type="text" placeholder="10-100 uL" class="sci-term w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">الوصف والاستخدام</label>
+          <textarea id="tool-description" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">خطوات الاستخدام (كل خطوة في سطر)</label>
+          <textarea id="tool-steps" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs mb-1 opacity-80">التنظيف والمعايرة والصيانة</label>
+          <textarea id="tool-maintenance" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/15 border border-current/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-tool-form" class="px-4 py-2 rounded-xl border border-current/20 text-xs">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

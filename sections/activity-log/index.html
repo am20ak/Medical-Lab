@@ -1,0 +1,63 @@
+<!-- standalone-guard -->
+<script>
+  if (!document.getElementById("section-outlet")) {
+    const base = location.pathname.replace(/\/sections\/[^/]+\/index\.html$/, "/index.html");
+    location.replace(`${base}?section=${encodeURIComponent("activity-log")}`);
+  }
+</script>
+<div class="space-y-5">
+  <!-- Header -->
+  <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold">سجل النشاطات <span class="sci-term text-sm font-normal opacity-70">Activity Log</span></h1>
+      <p class="text-sm opacity-75 mt-1">مراقبة التعديلات، الاستعادة، والحذف النهائي في النظام (صلاحية المدير).</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <input
+        id="log-search"
+        type="search"
+        placeholder="ابحث بالعنصر أو البريد..."
+        class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none focus:border-sky-400"
+      />
+
+      <select id="log-filter" class="px-3 py-2 rounded-xl bg-black/15 border border-current/20 text-xs outline-none">
+        <option value="all">كل العمليات (All)</option>
+        <option value="create">إضافة (create)</option>
+        <option value="update">تعديل (update)</option>
+        <option value="soft_delete">حذف مؤقت (soft_delete)</option>
+        <option value="restore">استعادة (restore)</option>
+        <option value="permanent_delete">حذف نهائي (permanent_delete)</option>
+        <option value="notification">إشعار (notification)</option>
+      </select>
+
+      <button id="log-export-btn" type="button" data-admin-only class="hidden px-3.5 py-2 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-semibold">
+        تصدير CSV
+      </button>
+
+      <button id="log-refresh-btn" type="button" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs font-semibold hover:bg-white/10">
+        تحديث ↻
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="glass-card p-4 overflow-x-auto">
+    <table class="w-full text-sm text-start">
+      <thead class="text-xs opacity-70 border-b border-current/15">
+        <tr>
+          <th class="py-2.5 px-3 text-start">العملية</th>
+          <th class="py-2.5 px-3 text-start">القسم</th>
+          <th class="py-2.5 px-3 text-start">العنصر</th>
+          <th class="py-2.5 px-3 text-start">المنفذ</th>
+          <th class="py-2.5 px-3 text-start">التوقيت</th>
+        </tr>
+      </thead>
+      <tbody id="log-table-body" class="divide-y divide-current/10 text-xs">
+        <tr>
+          <td colspan="5" class="py-6 text-center opacity-70">جاري تحميل سجل النشاطات...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
